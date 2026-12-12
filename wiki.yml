@@ -1,0 +1,9 @@
+# PoTC Wiki settings
+name: PoTC Wiki
+tagline: The Path of Twitch Chat encyclopedia
+
+# GitHub repository as "username/repo-name". Used for the "Edit source",
+# "View history", "Discussion" and red-link "create page" buttons.
+# Leave blank and it is filled in automatically when built by GitHub Actions.
+repo: ""
+branch: main

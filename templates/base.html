@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} - {{site_name}}</title>
+<link rel="icon" href="{{root}}static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Alegreya+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}static/wiki.css">
+</head>
+<body class="{{body_class}}" data-root="{{root}}">
+<header id="wiki-header">
+  <button id="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <a id="logo" href="{{root}}" title="Visit the main page">
+    <img src="{{root}}static/logo.svg" alt="" width="54" height="54">
+    <span class="logo-text"><span class="logo-name">{{site_name}}</span><span class="logo-tag">{{tagline}}</span></span>
+  </a>
+  <form id="search" action="{{root}}special/Search/" autocomplete="off">
+    <input type="search" name="q" id="search-input" placeholder="Search {{site_name}}" aria-label="Search">
+    <button type="submit" aria-label="Search">
+      <svg viewBox="0 0 20 20" width="16" height="16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 12.5 18 18" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <ul id="search-suggest" hidden></ul>
+  </form>
+</header>
+
+<div id="layout">
+  <nav id="sidebar">
+    <div class="portal">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="{{root}}">Main page</a></li>
+        <li><a href="{{root}}special/AllPages/">All pages</a></li>
+        <li><a href="{{root}}special/Categories/">Categories</a></li>
+        <li><a href="{{root}}special/Random/">Random page</a></li>
+        {{recent_changes}}
+      </ul>
+    </div>
+    <div class="portal">
+      <h3>Items</h3>
+      <ul>
+        <li><a href="{{root}}wiki/List_of_unique_items/">Unique items</a></li>
+        <li><a href="{{root}}wiki/Helmets/">Helmets</a></li>
+        <li><a href="{{root}}wiki/Body_Armours/">Body armours</a></li>
+        <li><a href="{{root}}wiki/Gloves/">Gloves</a></li>
+        <li><a href="{{root}}wiki/Boots/">Boots</a></li>
+        <li><a href="{{root}}wiki/Rings/">Rings</a></li>
+        <li><a href="{{root}}wiki/Amulets/">Amulets</a></li>
+        <li><a href="{{root}}wiki/Belts/">Belts</a></li>
+        <li><a href="{{root}}wiki/Jewels/">Jewels</a></li>
+        <li><a href="{{root}}wiki/Currency/">Currency</a></li>
+        <li><a href="{{root}}wiki/Consumables/">Consumables</a></li>
+        <li><a href="{{root}}wiki/Modifiers/">Modifiers</a></li>
+      </ul>
+    </div>
+    <div class="portal">
+      <h3>Passives</h3>
+      <ul>
+        <li><a href="{{root}}wiki/Passive_Skill_Tree/">Passive tree</a></li>
+        <li><a href="{{root}}wiki/List_of_keystones/">Keystones</a></li>
+        <li><a href="{{root}}wiki/List_of_notable_passives/">Notables</a></li>
+        <li><a href="{{root}}wiki/Lootbox_Tree/">Lootbox tree</a></li>
+      </ul>
+    </div>
+    <div class="portal">
+      <h3>Mechanics</h3>
+      <ul>
+        <li><a href="{{root}}wiki/Glossary/">Glossary</a></li>
+        <li><a href="{{root}}wiki/List_of_skills/">Skills</a></li>
+        <li><a href="{{root}}wiki/List_of_buffs_and_debuffs/">Buffs</a></li>
+        <li><a href="{{root}}wiki/Game_rules/">Game rules</a></li>
+        <li><a href="{{root}}wiki/League_challenges/">Challenges</a></li>
+      </ul>
+    </div>
+    <div class="portal">
+      <h3>Tools</h3>
+      <ul>
+        {{create_page}}
+        <li><a href="{{root}}wiki/Editing_guide/">Help</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div id="tabs">
+      <div class="tabs-left">{{tabs_left}}</div>
+      <div class="tabs-right">{{tabs_right}}</div>
+    </div>
+    <article id="content">
+      <h1 id="firstHeading">{{display_title}}</h1>
+      <div id="siteSub">From {{site_name}}</div>
+      <div id="bodyContent">
+{{content}}
+      </div>
+      {{catlinks}}
+    </article>
+    <footer id="footer">
+      <p>{{last_edited}}</p>
+      <p>{{site_name}} is an unofficial fan project. Game data comes from the public Path of Twitch Chat API at potc.quin69.tv.</p>
+    </footer>
+  </main>
+</div>
+<div id="item-tooltip" hidden></div>
+<script src="{{root}}static/wiki.js"></script>
+<script src="{{root}}static/tree.js"></script>
+</body>
+</html>

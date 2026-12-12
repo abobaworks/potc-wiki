@@ -1,0 +1,40 @@
+# Navboxes are the collapsible link tables at the foot of articles.
+# A page's front matter picks one with "navbox: <name>".
+# A group lists "pages", a "category" (every page in it), or both.
+items:
+  title: "[[List of unique items|Items]]"
+  groups:
+    - label: Armour
+      pages: [Helmets, Body Armours, Gloves, Boots]
+    - label: Jewellery
+      pages: [Rings, Amulets, Belts, Jewels]
+    - label: Other
+      pages: [Weapons, Combat Accessories, Currency, Consumables, Runes, Lootboxes]
+    - label: Unique items
+      category: Unique items
+    - label: Currency
+      category: Currency
+    - label: Modifiers
+      category: Modifiers
+
+passives:
+  title: "[[Passive Skill Tree]]"
+  groups:
+    - label: Keystones
+      category: Keystones
+    - label: Lists
+      pages: [Passive Skill Tree, List of keystones, List of notable passives, Lootbox Tree]
+
+mechanics:
+  title: "[[Glossary|Mechanics]]"
+  groups:
+    - label: Overview
+      pages: [Glossary, Game rules, Modifiers, League challenges]
+    - label: Skills
+      category: Skills
+    - label: Buffs
+      category: Buffs
+    - label: Debuffs
+      category: Debuffs
+    - label: Timeouts and bans
+      category: Timeouts and bans

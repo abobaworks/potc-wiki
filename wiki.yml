@@ -7,3 +7,8 @@ tagline: The Path of Twitch Chat encyclopedia
 # Leave blank and it is filled in automatically when built by GitHub Actions.
 repo: ""
 branch: main
+
+# Hit counter: create a free site at https://www.goatcounter.com, put its code
+# here (the "xyz" in xyz.goatcounter.com), and in its settings tick
+# "Allow adding visitor counts on your website". Leave blank to turn it off.
+goatcounter: "dotslashdash"

@@ -554,6 +554,12 @@ def render_page(page, site):
 # --------------------------------------------------------------------------- #
 TEMPLATE_HTML = TEMPLATE.read_text(encoding="utf-8")
 
+# Optional GoatCounter hit counter (wiki.yml: goatcounter: <your code>).
+GOATCOUNTER = re.sub(r"[^a-z0-9-]", "", str(CONFIG.get("goatcounter") or "").lower())
+ANALYTICS_HTML = (
+    f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async '
+    f'src="https://gc.zgo.at/count.js"></script>' if GOATCOUNTER else "")
+
 
 def last_edited(path):
     try:
@@ -591,6 +597,7 @@ def shell(root, title, content, display_title=None, page=None, catlinks="", tabs
                         if REPO else ""),
         "last_edited": last_edited(page.path) if page else "",
         "body_class": body_class,
+        "analytics": ANALYTICS_HTML,
     }
     return re.sub(r"\{\{\s*(\w+)\s*\}\}", lambda m: vals.get(m.group(1), m.group(0)), TEMPLATE_HTML)
 

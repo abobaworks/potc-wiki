@@ -214,3 +214,25 @@
   var menu = document.getElementById("menu-toggle");
   if (menu) menu.addEventListener("click", function () { document.body.classList.toggle("menu-open"); });
 })();
+
+/* Hit counter: shows GoatCounter view counts in the footer when wiki.yml sets
+   a goatcounter code (and visitor counts are allowed in GoatCounter settings). */
+document.addEventListener("DOMContentLoaded", function () {
+  var gc = document.querySelector("script[data-goatcounter]");
+  var out = document.getElementById("hit-counter");
+  if (!gc || !out || !window.fetch) return;
+  var base = gc.getAttribute("data-goatcounter").replace(/\/count$/, "/counter/");
+  function get(path) {
+    return fetch(base + encodeURIComponent(path) + ".json")
+      .then(function (r) { return r.ok ? r.json() : { count: "0" }; })
+      .then(function (j) { return j.count; }, function () { return null; });
+  }
+  Promise.all([get(location.pathname), get("TOTAL")]).then(function (c) {
+    if (c[0] == null && c[1] == null) return;
+    var parts = [];
+    if (c[0] != null) parts.push("This page has been viewed " + c[0] + " times");
+    if (c[1] != null) parts.push(c[1] + " views on the whole wiki");
+    out.textContent = parts.join(" · ") + ".";
+    out.hidden = false;
+  });
+});

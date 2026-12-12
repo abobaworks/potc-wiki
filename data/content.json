@@ -1,6 +1,6 @@
 {
  "content": {
-  "version": "2.5.77+d0018309c7",
+  "version": "2.5.79+649ada882d",
   "rules": {
    "statCaps": {
     "banEvasionChanceBps": 9000,
@@ -199,7 +199,7 @@
      52225
     ],
     "post99Multiplier": 5,
-    "earlyLevels": 20,
+    "earlyLevels": 5,
     "earlyPassivePoints": 2,
     "lootboxLevelCap": 85
    },
@@ -5355,7 +5355,7 @@
       "slot": 0
      },
      "displayName": "One Guy",
-     "description": "Your chat messages are wrapped in animated arrows for the Streamer\n-30% to maximum Ban Resistance",
+     "description": "Your chat messages are wrapped in animated arrows in the Streamer's Chat Extension\nOther players do not see the arrows\n-30% to maximum Ban Resistance",
      "flavour": "There is one in every chat.\nThe Streamer always finds him."
     },
     "a21055": {
@@ -24248,7 +24248,7 @@
      "displayName": "Content Creator",
      "description": "While AFK Mode is on, $afk adds 1 Media from your Media Library to the Queue\nCan be used once per AFK Session\n-100% to Mediashare Skip Avoidance",
      "flavour": "With the Streamer gone,\nsomeone had to hold the room.",
-     "command": "$afk <token>",
+     "command": "$afk followed by a Media Token",
      "when": "Type $afk and a Media Token in chat",
      "cost": "Your Media is removed from the Queue when AFK Mode is turned off"
     },
@@ -33091,6 +33091,1255 @@
    }
   },
   "items": {
+   "boss_ticket": {
+    "id": "boss_ticket",
+    "name": "Boss Ticket",
+    "description": "Starts Combat with the next Boss you have not defeated",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "boss",
+     "chat:{command.boss}",
+     "placeholder-tier"
+    ],
+    "command": "$boss",
+    "when": "Type $boss in chat",
+    "cost": "Consumed on use",
+    "found": true
+   },
+   "ankle_monitor": {
+    "id": "ankle_monitor",
+    "name": "Ankle Monitor",
+    "description": "Removes your Timeout\nYou are On Parole for its remaining Duration\nCannot remove a Permanent Ban",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "ClearTimeout",
+       "paroleBuffTemplateId": "on_parole"
+      }
+     ]
+    },
+    "when": "Use from your Stash while Timed Out",
+    "found": true
+   },
+   "announcement_rune": {
+    "id": "announcement_rune",
+    "name": "Announcement Horn",
+    "description": "Grants 1 Message Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "message",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "ascii_nft": {
+    "id": "ascii_nft",
+    "name": "ASCII NFT",
+    "description": "Posts a random piece of ASCII art in chat",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "PostAsciiArt"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "banger_token": {
+    "id": "banger_token",
+    "name": "Banger Token",
+    "description": "Grants 1 Song Request Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "song",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "benevolent_leader": {
+    "id": "benevolent_leader",
+    "name": "Benevolent Leader",
+    "description": "10% reduced Channel Points Cost of a chosen Redemption for 30 minutes\nAffects all players\nCannot reduce the cost by more than 50%",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.benevolence}"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "DiscountReward"
+      }
+     ]
+    },
+    "command": "$benevolence followed by the Redemption's name",
+    "when": "Type $benevolence and the name of the Redemption in chat",
+    "cost": "Not consumed if the cost cannot be reduced",
+    "found": true
+   },
+   "brain_frog": {
+    "id": "brain_frog",
+    "name": "Brain Frog",
+    "description": "Grants 1 Mediashare Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "mediashare",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "broadcast_stone": {
+    "id": "broadcast_stone",
+    "name": "Broadcast Stone",
+    "description": "Grants 1 TTS Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "tts",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "contraband_emote": {
+    "id": "contraband_emote",
+    "name": "Contraband Emote",
+    "description": "Adds a 7TV emote to the channel for 1 hour\nIgnores the Emote Blacklist",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.contrabandEmote}"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "AddContrabandEmote"
+      }
+     ]
+    },
+    "command": "$contrabandemote followed by a 7TV emote",
+    "when": "Type $contrabandemote and the name or link of a 7TV emote in chat",
+    "cost": "Not consumed if the emote cannot be added",
+    "found": true
+   },
+   "curse_of_the_weeb": {
+    "id": "curse_of_the_weeb",
+    "name": "Curse of the Weeb",
+    "description": "Curses a player with Weeb Curse",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.curse}",
+     "targeted"
+    ],
+    "consumable": {
+     "buffTemplateId": "weeb_curse"
+    },
+    "command": "$curse @name",
+    "when": "Type $curse @name in chat",
+    "cost": "Backfires if aimed at a Moderator or the Streamer",
+    "found": true
+   },
+   "curse_removal_potion": {
+    "id": "curse_removal_potion",
+    "name": "Curse Removal Potion",
+    "description": "Removes 1 stack of a random Curse on you",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "RemoveBuff",
+       "scope": "curse"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "demo_tape": {
+    "id": "demo_tape",
+    "name": "Demo Tape",
+    "description": "Grants 1 AI Song Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "ai_song",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "echo_crystal": {
+    "id": "echo_crystal",
+    "name": "Echo Crystal",
+    "description": "Grants 1 VoiceFX Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "voicefx",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "emote_essence": {
+    "id": "emote_essence",
+    "name": "Emote Essence",
+    "description": "Grants 1 Add Emote Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "add_emote",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "emote_sale": {
+    "id": "emote_sale",
+    "name": "Emote Sale",
+    "description": "Sets the Channel Points Cost of Add Emote to 100 for 30 seconds\nAffects all players",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "StartAddEmoteSale"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "f2p": {
+    "id": "f2p",
+    "name": "F2P",
+    "description": "Asks the Streamer to gift you a Twitch subscription for 1 month",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "RequestSubGift"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "cost": "Not consumed if the Streamer refuses or does not answer in time",
+    "found": true
+   },
+   "fish": {
+    "id": "fish",
+    "name": "Fish",
+    "description": "Sets the Duration of your Timeout to 10000 seconds\nGives you a Timeout of 10000 seconds if you have none\nYour defences do not apply to this Timeout\nDoes not affect Permanent Bans",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "SetTimeout",
+       "seconds": 10000
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "get_out_of_jail_card": {
+    "id": "get_out_of_jail_card",
+    "name": "Get Out Of Jail Card",
+    "description": "Removes your Timeout\nCannot remove a Permanent Ban",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "ClearTimeout"
+      }
+     ]
+    },
+    "when": "Use from your Stash while Timed Out",
+    "found": true
+   },
+   "giga_shard": {
+    "id": "giga_shard",
+    "name": "Giga Shard",
+    "description": "Fills your Charges of every type to their maximum",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "FillCharges"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "cost": "Not consumed if all your Charges are at their maximum",
+    "found": true
+   },
+   "giveaway_garry": {
+    "id": "giveaway_garry",
+    "name": "Giveaway Garry",
+    "description": "Starts a Lootbox Giveaway of 5 Lootboxes\nCannot win this Lootbox Giveaway",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.giveaway}"
+    ],
+    "command": "!giveaway followed by an emote",
+    "when": "Type !giveaway and an emote in chat",
+    "found": true
+   },
+   "lens_shard": {
+    "id": "lens_shard",
+    "name": "Lens Shard",
+    "description": "Grants 1 CamFX Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "camfx",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "magic_dice": {
+    "id": "magic_dice",
+    "name": "Magic Dice",
+    "description": "Rolls 2 dice\nRemoves your Timeout if they show the same number\nCannot remove a Permanent Ban",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "RollToClearTimeout"
+      }
+     ]
+    },
+    "when": "Use from your Stash while Timed Out",
+    "found": true
+   },
+   "man_milk": {
+    "id": "man_milk",
+    "name": "Man Milk",
+    "description": "Permanently grants +1 to maximum Life\nEach time, this requires 1 more Man Milk than the last",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "RaiseMaxLife",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "mana_potion": {
+    "id": "mana_potion",
+    "name": "Mana Potion",
+    "description": "Recovers 50 Mana",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "RestoreMana",
+       "amount": 50
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "restraining_order": {
+    "id": "restraining_order",
+    "name": "Restraining Order",
+    "description": "Grants Restraining Order",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.restrainingOrder}"
+    ],
+    "consumable": {
+     "buffTemplateId": "restraining_order"
+    },
+    "command": "$restrainingorder",
+    "when": "Type $restrainingorder in chat",
+    "found": true
+   },
+   "silencer": {
+    "id": "silencer",
+    "name": "Silencer",
+    "description": "Grants Silencer",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.silencer}"
+    ],
+    "consumable": {
+     "buffTemplateId": "silencer"
+    },
+    "command": "$silencer",
+    "when": "Type $silencer in chat",
+    "found": true
+   },
+   "skip_token": {
+    "id": "skip_token",
+    "name": "Skip Token",
+    "description": "Grants 1 Skip Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "skip",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "skippers_no_skipping": {
+    "id": "skippers_no_skipping",
+    "name": "Skippers No Skipping",
+    "description": "Grants Skippers No Skipping with a Base Duration of 60 seconds",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.skippersNoSkipping}"
+    ],
+    "consumable": {
+     "buffTemplateId": "skippers_no_skipping",
+     "durationMs": 60000
+    },
+    "command": "$skippersnoskipping",
+    "when": "Type $skippersnoskipping in chat",
+    "found": true
+   },
+   "sound_shard": {
+    "id": "sound_shard",
+    "name": "Sound Shard",
+    "description": "Grants 1 SFX Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "sfx",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "sperg_essence": {
+    "id": "sperg_essence",
+    "name": "Sperg Essence",
+    "description": "Grants 1 Show Emote Charge",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantCharge",
+       "chargeType": "show_emote",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "found": true
+   },
+   "tard_maxxer": {
+    "id": "tard_maxxer",
+    "name": "Tard Maxxer",
+    "description": "Grants Tard Maxxer to a player\nCannot target the Streamer",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.tardmax}",
+     "targeted"
+    ],
+    "consumable": {
+     "buffTemplateId": "tard_maxxer"
+    },
+    "command": "$tardmax @name",
+    "when": "Type $tardmax @name in chat",
+    "found": true
+   },
+   "taunting_stick": {
+    "id": "taunting_stick",
+    "name": "Taunting Stick",
+    "description": "Taunts the Streamer on stream",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.taunt}"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "CastSkill",
+       "skillId": "taunt"
+      }
+     ]
+    },
+    "command": "$taunt",
+    "when": "Type $taunt in chat",
+    "cost": "90% chance to Backfire, giving you a Timeout of 3000 seconds\nConsumed on use",
+    "found": true
+   },
+   "vip_ticket": {
+    "id": "vip_ticket",
+    "name": "VIP Ticket",
+    "description": "Grants Twitch VIP status for 30 days",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantVip"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "cost": "Not consumed if you cannot be made a Twitch VIP",
+    "found": true
+   },
+   "wheel_ticket": {
+    "id": "wheel_ticket",
+    "name": "Wheel Ticket",
+    "description": "Spins the wheel on stream\nThe wheel grants a reward or gives you a Timeout of 1, 3 or 14 days",
+    "maxStackSize": 99,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable",
+     "chat:{command.wheel}"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "SpinWheel"
+      }
+     ]
+    },
+    "command": "$wheel",
+    "when": "Type $wheel in chat",
+    "cost": "Not consumed if the wheel does not spin within 30 minutes",
+    "found": true
+   },
+   "alteration": {
+    "id": "alteration",
+    "name": "Orb of Alteration",
+    "description": "Reforges a Magic item with a new random Modifier",
+    "maxStackSize": 30,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "annulment": {
+    "id": "annulment",
+    "name": "Orb of Annulment",
+    "description": "Removes a random Modifier from an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "augmentation": {
+    "id": "augmentation",
+    "name": "Orb of Augmentation",
+    "description": "Augments a Magic item with a new random Modifier",
+    "maxStackSize": 30,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "blessed": {
+    "id": "blessed",
+    "name": "Blessed Orb",
+    "description": "Randomises the values of the Implicit Modifiers on an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "chance": {
+    "id": "chance",
+    "name": "Orb of Chance",
+    "description": "Upgrades a Normal item to a random Rarity",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "chaos": {
+    "id": "chaos",
+    "name": "Chaos Orb",
+    "description": "Removes a random Modifier from an item and augments it with a new random Modifier",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "divine": {
+    "id": "divine",
+    "name": "Divine Orb",
+    "description": "Randomises the values of the Explicit Modifiers on an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "exalted": {
+    "id": "exalted",
+    "name": "Exalted Orb",
+    "description": "Augments a Rare item with a new random Modifier",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "fracturing": {
+    "id": "fracturing",
+    "name": "Fracturing Orb",
+    "description": "Fractures a random Modifier on a Rare item with 4 Modifiers",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "master": {
+    "id": "master",
+    "name": "Master Orb",
+    "description": "Adds a Rune Socket to an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "mythic_chance": {
+    "id": "mythic_chance",
+    "name": "Mythic Chance Orb",
+    "description": "Unpredictably either upgrades a Normal item to a Unique item or destroys it",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "prefix_annulment": {
+    "id": "prefix_annulment",
+    "name": "Orb of Annulment",
+    "description": "Removes a random Modifier from an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "regal": {
+    "id": "regal",
+    "name": "Regal Orb",
+    "description": "Upgrades a Magic item to a Rare item, adding a random Modifier",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "regret": {
+    "id": "regret",
+    "name": "Orb of Regret",
+    "description": "Grants 1 Refund Point",
+    "maxStackSize": 40,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "currency"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "GrantRespecPoints",
+       "amount": 1
+      }
+     ]
+    },
+    "when": "Use from your Stash"
+   },
+   "scouring": {
+    "id": "scouring",
+    "name": "Orb of Scouring",
+    "description": "Removes all Modifiers from an item",
+    "maxStackSize": 30,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "suffix_annulment": {
+    "id": "suffix_annulment",
+    "name": "Orb of Annulment",
+    "description": "Removes a random Modifier from an item",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "transmutation": {
+    "id": "transmutation",
+    "name": "Orb of Transmutation",
+    "description": "Upgrades a Normal item to a Magic item with 1 Modifier",
+    "maxStackSize": 40,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "vaal": {
+    "id": "vaal",
+    "name": "Vaal Orb",
+    "description": "Corrupts an item, modifying it unpredictably",
+    "maxStackSize": 20,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "wisdom": {
+    "id": "wisdom",
+    "name": "Scroll of Wisdom",
+    "description": "Identifies an item",
+    "maxStackSize": 40,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "currency"
+    ]
+   },
+   "lootbox": {
+    "id": "lootbox",
+    "name": "Lootbox",
+    "description": "Contains 1 item, and may also contain Currency items and Gold",
+    "maxStackSize": 1,
+    "size": {
+     "w": 3,
+     "h": 2
+    },
+    "rarity": "common",
+    "type": "lootbox",
+    "tags": [
+     "lootbox"
+    ]
+   },
+   "starter_box": {
+    "id": "starter_box",
+    "name": "Starter Box",
+    "description": "Contains 10 Gold, 2 or 3 Equipment items, 2 Scrolls of Wisdom, 2 Orbs of Transmutation, 2 Orbs of Augmentation and 3 Orbs of Alteration\nThe Lootbox Tree does not change it",
+    "maxStackSize": 1,
+    "size": {
+     "w": 3,
+     "h": 2
+    },
+    "rarity": "common",
+    "type": "lootbox",
+    "art": "lootbox"
+   },
+   "rune_of_melody": {
+    "id": "rune_of_melody",
+    "name": "Rune of Melody",
+    "description": "+0.3 seconds to AI Song Base Duration",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "socketable",
+     "rune"
+    ]
+   },
+   "rune_of_sharing": {
+    "id": "rune_of_sharing",
+    "name": "Rune of Sharing",
+    "description": "+0.3 seconds to Mediashare Base Duration",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "socketable",
+     "rune"
+    ]
+   },
+   "rune_of_silence": {
+    "id": "rune_of_silence",
+    "name": "Rune of Silence",
+    "description": "+0.3 seconds to Blacklist Base Duration",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "socketable",
+     "rune"
+    ]
+   },
+   "rune_of_the_voice": {
+    "id": "rune_of_the_voice",
+    "name": "Rune of the Voice",
+    "description": "+0.1 seconds to VoiceFX Base Duration",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "socketable",
+     "rune"
+    ]
+   },
+   "rune_of_tts": {
+    "id": "rune_of_tts",
+    "name": "Rune of TTS",
+    "description": "+0.1 seconds to TTS Base Duration",
+    "maxStackSize": 10,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "tags": [
+     "socketable",
+     "rune"
+    ]
+   },
+   "subathon_ticket": {
+    "id": "subathon_ticket",
+    "name": "Subathon Ticket",
+    "description": "25% chance to grant a Lootbox",
+    "maxStackSize": 999,
+    "size": {
+     "w": 1,
+     "h": 1
+    },
+    "rarity": "common",
+    "type": "consumable",
+    "tags": [
+     "consumable"
+    ],
+    "consumable": {
+     "immediateEffects": [
+      {
+       "type": "SubathonDrop"
+      }
+     ]
+    },
+    "when": "Use from your Stash",
+    "cost": "Consumed on use"
+   },
    "amhbatu_ring": {
     "id": "amhbatu_ring",
     "name": "Amhbatu Ring",
@@ -38714,28 +39963,6 @@
     },
     "lootTier": 6
    },
-   "boss_ticket": {
-    "id": "boss_ticket",
-    "name": "Boss Ticket",
-    "description": "Starts Combat with the next Boss you have not defeated",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "boss",
-     "chat:{command.boss}",
-     "placeholder-tier"
-    ],
-    "command": "$boss",
-    "when": "Type $boss in chat",
-    "cost": "Consumed on use",
-    "lootTier": 6
-   },
    "gleaming_pin": {
     "id": "gleaming_pin",
     "name": "Gleaming Pin",
@@ -39222,1106 +40449,6 @@
     },
     "lootTier": 6
    },
-   "ankle_monitor": {
-    "id": "ankle_monitor",
-    "name": "Ankle Monitor",
-    "description": "Removes your Timeout\nYou are On Parole for its remaining Duration\nCannot remove a Permanent Ban",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "ClearTimeout",
-       "paroleBuffTemplateId": "on_parole"
-      }
-     ]
-    },
-    "when": "Use from your Stash while Timed Out",
-    "lootTier": 3
-   },
-   "announcement_rune": {
-    "id": "announcement_rune",
-    "name": "Announcement Horn",
-    "description": "Grants 1 Message Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "message",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 4
-   },
-   "ascii_nft": {
-    "id": "ascii_nft",
-    "name": "ASCII NFT",
-    "description": "Posts a random piece of ASCII art in chat",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "PostAsciiArt"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 6
-   },
-   "banger_token": {
-    "id": "banger_token",
-    "name": "Banger Token",
-    "description": "Grants 1 Song Request Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "song",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 6
-   },
-   "benevolent_leader": {
-    "id": "benevolent_leader",
-    "name": "Benevolent Leader",
-    "description": "10% reduced Channel Points Cost of a chosen Redemption for 30 minutes\nAffects all players\nCannot reduce the cost by more than 50%",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.benevolence}"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "DiscountReward"
-      }
-     ]
-    },
-    "command": "$benevolence <reward name>",
-    "when": "Type $benevolence and the name of the Redemption in chat",
-    "cost": "Not consumed if the cost cannot be reduced",
-    "lootTier": 2
-   },
-   "brain_frog": {
-    "id": "brain_frog",
-    "name": "Brain Frog",
-    "description": "Grants 1 Mediashare Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "mediashare",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 2
-   },
-   "broadcast_stone": {
-    "id": "broadcast_stone",
-    "name": "Broadcast Stone",
-    "description": "Grants 1 TTS Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "tts",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 2
-   },
-   "contraband_emote": {
-    "id": "contraband_emote",
-    "name": "Contraband Emote",
-    "description": "Adds a 7TV emote to the channel for 1 hour\nIgnores the Emote Blacklist",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.contrabandEmote}"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "AddContrabandEmote"
-      }
-     ]
-    },
-    "command": "$contrabandemote <7TV emote>",
-    "when": "Type $contrabandemote and the name or link of a 7TV emote in chat",
-    "cost": "Not consumed if the emote cannot be added",
-    "lootTier": 2
-   },
-   "curse_of_the_weeb": {
-    "id": "curse_of_the_weeb",
-    "name": "Curse of the Weeb",
-    "description": "Curses a player with Weeb Curse",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.curse}",
-     "targeted"
-    ],
-    "consumable": {
-     "buffTemplateId": "weeb_curse"
-    },
-    "command": "$curse @name",
-    "when": "Type $curse @name in chat",
-    "cost": "Backfires if aimed at a Moderator or the Streamer",
-    "lootTier": 4
-   },
-   "curse_removal_potion": {
-    "id": "curse_removal_potion",
-    "name": "Curse Removal Potion",
-    "description": "Removes 1 stack of a random Curse on you",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "RemoveBuff",
-       "scope": "curse"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 4
-   },
-   "demo_tape": {
-    "id": "demo_tape",
-    "name": "Demo Tape",
-    "description": "Grants 1 AI Song Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "ai_song",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 2
-   },
-   "echo_crystal": {
-    "id": "echo_crystal",
-    "name": "Echo Crystal",
-    "description": "Grants 1 VoiceFX Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "voicefx",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 3
-   },
-   "emote_essence": {
-    "id": "emote_essence",
-    "name": "Emote Essence",
-    "description": "Grants 1 Add Emote Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "add_emote",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 6
-   },
-   "emote_sale": {
-    "id": "emote_sale",
-    "name": "Emote Sale",
-    "description": "Sets the Channel Points Cost of Add Emote to 100 for 30 seconds\nAffects all players",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "StartAddEmoteSale"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 2
-   },
-   "f2p": {
-    "id": "f2p",
-    "name": "F2P",
-    "description": "Asks the Streamer to gift you a Twitch subscription for 1 month",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "RequestSubGift"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "cost": "Not consumed if the Streamer refuses or does not answer in time",
-    "lootTier": 1
-   },
-   "fish": {
-    "id": "fish",
-    "name": "Fish",
-    "description": "Sets the Duration of your Timeout to 10000 seconds\nGives you a Timeout of 10000 seconds if you have none\nYour defences do not apply to this Timeout\nDoes not affect Permanent Bans",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "SetTimeout",
-       "seconds": 10000
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 2
-   },
-   "get_out_of_jail_card": {
-    "id": "get_out_of_jail_card",
-    "name": "Get Out Of Jail Card",
-    "description": "Removes your Timeout\nCannot remove a Permanent Ban",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "ClearTimeout"
-      }
-     ]
-    },
-    "when": "Use from your Stash while Timed Out",
-    "lootTier": 1
-   },
-   "giga_shard": {
-    "id": "giga_shard",
-    "name": "Giga Shard",
-    "description": "Fills your Charges of every type to their maximum",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "FillCharges"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "cost": "Not consumed if all your Charges are at their maximum",
-    "lootTier": 1
-   },
-   "giveaway_garry": {
-    "id": "giveaway_garry",
-    "name": "Giveaway Garry",
-    "description": "Starts a Lootbox Giveaway of 5 Lootboxes\nCannot win this Lootbox Giveaway",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.giveaway}"
-    ],
-    "command": "!giveaway <emote>",
-    "when": "Type !giveaway and an emote in chat",
-    "lootTier": 3
-   },
-   "lens_shard": {
-    "id": "lens_shard",
-    "name": "Lens Shard",
-    "description": "Grants 1 CamFX Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "camfx",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 4
-   },
-   "magic_dice": {
-    "id": "magic_dice",
-    "name": "Magic Dice",
-    "description": "Rolls 2 dice\nRemoves your Timeout if they show the same number\nCannot remove a Permanent Ban",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "RollToClearTimeout"
-      }
-     ]
-    },
-    "when": "Use from your Stash while Timed Out",
-    "lootTier": 2
-   },
-   "man_milk": {
-    "id": "man_milk",
-    "name": "Man Milk",
-    "description": "Permanently grants +1 to maximum Life\nEach time, this requires 1 more Man Milk than the last",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "RaiseMaxLife",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 1
-   },
-   "mana_potion": {
-    "id": "mana_potion",
-    "name": "Mana Potion",
-    "description": "Recovers 50 Mana",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "RestoreMana",
-       "amount": 50
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 6
-   },
-   "restraining_order": {
-    "id": "restraining_order",
-    "name": "Restraining Order",
-    "description": "Grants Restraining Order",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.restrainingOrder}"
-    ],
-    "consumable": {
-     "buffTemplateId": "restraining_order"
-    },
-    "command": "$restrainingorder",
-    "when": "Type $restrainingorder in chat",
-    "lootTier": 3
-   },
-   "silencer": {
-    "id": "silencer",
-    "name": "Silencer",
-    "description": "Grants Silencer",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.silencer}"
-    ],
-    "consumable": {
-     "buffTemplateId": "silencer"
-    },
-    "command": "$silencer",
-    "when": "Type $silencer in chat",
-    "lootTier": 2
-   },
-   "skip_token": {
-    "id": "skip_token",
-    "name": "Skip Token",
-    "description": "Grants 1 Skip Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "skip",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 3
-   },
-   "skippers_no_skipping": {
-    "id": "skippers_no_skipping",
-    "name": "Skippers No Skipping",
-    "description": "Grants Skippers No Skipping with a Base Duration of 60 seconds",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.skippersNoSkipping}"
-    ],
-    "consumable": {
-     "buffTemplateId": "skippers_no_skipping",
-     "durationMs": 60000
-    },
-    "command": "$skippersnoskipping",
-    "when": "Type $skippersnoskipping in chat",
-    "lootTier": 4
-   },
-   "sound_shard": {
-    "id": "sound_shard",
-    "name": "Sound Shard",
-    "description": "Grants 1 SFX Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "sfx",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 4
-   },
-   "sperg_essence": {
-    "id": "sperg_essence",
-    "name": "Sperg Essence",
-    "description": "Grants 1 Show Emote Charge",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantCharge",
-       "chargeType": "show_emote",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "lootTier": 6
-   },
-   "tard_maxxer": {
-    "id": "tard_maxxer",
-    "name": "Tard Maxxer",
-    "description": "Grants Tard Maxxer to a player\nCannot target the Streamer",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.tardmax}",
-     "targeted"
-    ],
-    "consumable": {
-     "buffTemplateId": "tard_maxxer"
-    },
-    "command": "$tardmax @name",
-    "when": "Type $tardmax @name in chat",
-    "lootTier": 6
-   },
-   "taunting_stick": {
-    "id": "taunting_stick",
-    "name": "Taunting Stick",
-    "description": "Taunts the Streamer on stream",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.taunt}"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "CastSkill",
-       "skillId": "taunt"
-      }
-     ]
-    },
-    "command": "$taunt",
-    "when": "Type $taunt in chat",
-    "cost": "90% chance to Backfire, giving you a Timeout of 3000 seconds\nConsumed on use",
-    "lootTier": 4
-   },
-   "vip_ticket": {
-    "id": "vip_ticket",
-    "name": "VIP Ticket",
-    "description": "Grants Twitch VIP status for 30 days",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantVip"
-      }
-     ]
-    },
-    "when": "Use from your Stash",
-    "cost": "Not consumed if you cannot be made a Twitch VIP",
-    "lootTier": 1
-   },
-   "wheel_ticket": {
-    "id": "wheel_ticket",
-    "name": "Wheel Ticket",
-    "description": "Spins the wheel on stream\nThe wheel grants a reward or gives you a Timeout of 1, 3 or 14 days",
-    "maxStackSize": 99,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.wheel}"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "SpinWheel"
-      }
-     ]
-    },
-    "command": "$wheel",
-    "when": "Type $wheel in chat",
-    "cost": "Not consumed if the wheel does not spin within 30 minutes",
-    "lootTier": 2
-   },
-   "alteration": {
-    "id": "alteration",
-    "name": "Orb of Alteration",
-    "description": "Reforges a Magic item with a new random Modifier",
-    "maxStackSize": 30,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "annulment": {
-    "id": "annulment",
-    "name": "Orb of Annulment",
-    "description": "Removes a random Modifier from an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "augmentation": {
-    "id": "augmentation",
-    "name": "Orb of Augmentation",
-    "description": "Augments a Magic item with a new random Modifier",
-    "maxStackSize": 30,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "blessed": {
-    "id": "blessed",
-    "name": "Blessed Orb",
-    "description": "Randomises the values of the Implicit Modifiers on an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "chance": {
-    "id": "chance",
-    "name": "Orb of Chance",
-    "description": "Upgrades a Normal item to a random Rarity",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "chaos": {
-    "id": "chaos",
-    "name": "Chaos Orb",
-    "description": "Removes a random Modifier from an item and augments it with a new random Modifier",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "divine": {
-    "id": "divine",
-    "name": "Divine Orb",
-    "description": "Randomises the values of the Explicit Modifiers on an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "exalted": {
-    "id": "exalted",
-    "name": "Exalted Orb",
-    "description": "Augments a Rare item with a new random Modifier",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "fracturing": {
-    "id": "fracturing",
-    "name": "Fracturing Orb",
-    "description": "Fractures a random Modifier on a Rare item with 4 Modifiers",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "master": {
-    "id": "master",
-    "name": "Master Orb",
-    "description": "Adds a Rune Socket to an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "mythic_chance": {
-    "id": "mythic_chance",
-    "name": "Mythic Chance Orb",
-    "description": "Unpredictably either upgrades a Normal item to a Unique item or destroys it",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "prefix_annulment": {
-    "id": "prefix_annulment",
-    "name": "Orb of Annulment",
-    "description": "Removes a random Modifier from an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "regal": {
-    "id": "regal",
-    "name": "Regal Orb",
-    "description": "Upgrades a Magic item to a Rare item, adding a random Modifier",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "regret": {
-    "id": "regret",
-    "name": "Orb of Regret",
-    "description": "Grants 1 Refund Point",
-    "maxStackSize": 40,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "currency"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "GrantRespecPoints",
-       "amount": 1
-      }
-     ]
-    },
-    "when": "Use from your Stash"
-   },
-   "scouring": {
-    "id": "scouring",
-    "name": "Orb of Scouring",
-    "description": "Removes all Modifiers from an item",
-    "maxStackSize": 30,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "suffix_annulment": {
-    "id": "suffix_annulment",
-    "name": "Orb of Annulment",
-    "description": "Removes a random Modifier from an item",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "transmutation": {
-    "id": "transmutation",
-    "name": "Orb of Transmutation",
-    "description": "Upgrades a Normal item to a Magic item with 1 Modifier",
-    "maxStackSize": 40,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "vaal": {
-    "id": "vaal",
-    "name": "Vaal Orb",
-    "description": "Corrupts an item, modifying it unpredictably",
-    "maxStackSize": 20,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
-   "wisdom": {
-    "id": "wisdom",
-    "name": "Scroll of Wisdom",
-    "description": "Identifies an item",
-    "maxStackSize": 40,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "currency"
-    ]
-   },
    "jewel_cobalt": {
     "id": "jewel_cobalt",
     "name": "Cobalt Jewel",
@@ -40381,135 +40508,6 @@
      "jewel-viridian"
     ],
     "lootTier": 4
-   },
-   "lootbox": {
-    "id": "lootbox",
-    "name": "Lootbox",
-    "description": "Contains 1 item, and may also contain Currency items and Gold",
-    "maxStackSize": 1,
-    "size": {
-     "w": 3,
-     "h": 2
-    },
-    "rarity": "common",
-    "type": "lootbox",
-    "tags": [
-     "lootbox"
-    ]
-   },
-   "starter_box": {
-    "id": "starter_box",
-    "name": "Starter Box",
-    "description": "Contains 10 Gold, 2 or 3 Equipment items, 2 Scrolls of Wisdom, 2 Orbs of Transmutation, 2 Orbs of Augmentation and 3 Orbs of Alteration\nThe Lootbox Tree does not change it",
-    "maxStackSize": 1,
-    "size": {
-     "w": 3,
-     "h": 2
-    },
-    "rarity": "common",
-    "type": "lootbox",
-    "art": "lootbox"
-   },
-   "rune_of_melody": {
-    "id": "rune_of_melody",
-    "name": "Rune of Melody",
-    "description": "+0.3 seconds to AI Song Base Duration",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "socketable",
-     "rune"
-    ]
-   },
-   "rune_of_sharing": {
-    "id": "rune_of_sharing",
-    "name": "Rune of Sharing",
-    "description": "+0.3 seconds to Mediashare Base Duration",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "socketable",
-     "rune"
-    ]
-   },
-   "rune_of_silence": {
-    "id": "rune_of_silence",
-    "name": "Rune of Silence",
-    "description": "+0.3 seconds to Blacklist Base Duration",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "socketable",
-     "rune"
-    ]
-   },
-   "rune_of_the_voice": {
-    "id": "rune_of_the_voice",
-    "name": "Rune of the Voice",
-    "description": "+0.1 seconds to VoiceFX Base Duration",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "socketable",
-     "rune"
-    ]
-   },
-   "rune_of_tts": {
-    "id": "rune_of_tts",
-    "name": "Rune of TTS",
-    "description": "+0.1 seconds to TTS Base Duration",
-    "maxStackSize": 10,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "tags": [
-     "socketable",
-     "rune"
-    ]
-   },
-   "subathon_ticket": {
-    "id": "subathon_ticket",
-    "name": "Subathon Ticket",
-    "description": "25% chance to grant a Lootbox",
-    "maxStackSize": 999,
-    "size": {
-     "w": 1,
-     "h": 1
-    },
-    "rarity": "common",
-    "type": "consumable",
-    "tags": [
-     "consumable",
-     "chat:{command.subathonDrops}"
-    ],
-    "consumable": {
-     "immediateEffects": [
-      {
-       "type": "SubathonDrop"
-      }
-     ]
-    },
-    "command": "$drops",
-    "when": "Type $drops in chat",
-    "cost": "Consumed on use"
    },
    "aftershock_coral_ring": {
     "id": "aftershock_coral_ring",
@@ -43035,7 +43033,7 @@
    "ks_one_guy": {
     "nodeId": "ks_one_guy",
     "name": "One Guy",
-    "description": "Your chat messages are wrapped in animated arrows for the Streamer\n-30% to maximum Ban Resistance",
+    "description": "Your chat messages are wrapped in animated arrows in the Streamer's Chat Extension\nOther players do not see the arrows\n-30% to maximum Ban Resistance",
     "interactions": [
      "chat extension (host)"
     ]
@@ -64820,7 +64818,7 @@
     "id": "level",
     "name": "Level",
     "group": "progression",
-    "text": "Your Level rises as you gain Experience.\n\nEach Level grants 2 Passive Skill Points up to Level 20, and 1 after that.",
+    "text": "Your Level rises as you gain Experience.\n\nEach Level grants 2 Passive Skill Points up to Level 5, and 1 after that.",
     "forms": [
      "Levels"
     ]
@@ -65389,7 +65387,8 @@
     "group": "keystones",
     "caption": "Keystone",
     "lines": [
-     "Your chat messages are wrapped in animated arrows for the Streamer",
+     "Your chat messages are wrapped in animated arrows in the Streamer's Chat Extension",
+     "Other players do not see the arrows",
      "-30% to maximum Ban Resistance"
     ],
     "text": ""
@@ -66844,6 +66843,180 @@
     ]
    },
    {
+    "id": "tag-refundable",
+    "name": "Refundable",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "Media with the Refundable Tag can be Refunded when it is a Redemption. Chance to Refund applies to it.",
+    "carriers": [
+     "TTS",
+     "Resub TTS",
+     "SFX",
+     "Song Request",
+     "AI Song",
+     "Mediashare",
+     "CamFX",
+     "Attachment",
+     "AI Filter",
+     "Mask",
+     "VoiceFX",
+     "Add Emote",
+     "Emote Only",
+     "Emote Overlay",
+     "Message Overlay",
+     "Blacklist",
+     "Skip"
+    ]
+   },
+   {
+    "id": "tag-emote",
+    "name": "Emote",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "Media with the Emote Tag adds, shows or removes emotes. Modifiers that name Emote apply to it.",
+    "carriers": [
+     "Add Emote",
+     "Emote Only",
+     "Emote Overlay"
+    ]
+   },
+   {
+    "id": "tag-filter",
+    "name": "Filter",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "Media with the Filter Tag changes the Streamer's camera or voice. Modifiers that name Filter apply to it.",
+    "carriers": [
+     "CamFX",
+     "Attachment",
+     "AI Filter",
+     "Mask",
+     "VoiceFX"
+    ]
+   },
+   {
+    "id": "tag-size",
+    "name": "Size",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "Media with the Size Tag is scaled by your Message Size.",
+    "carriers": [
+     "Emote Overlay"
+    ]
+   },
+   {
+    "id": "tag-consumable",
+    "name": "Consumable",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Consumable is an item that is used up when it is used.",
+    "forms": [
+     "Consumables"
+    ],
+    "carriers": [
+     "Boss Ticket",
+     "Ankle Monitor",
+     "Announcement Horn",
+     "ASCII NFT",
+     "Banger Token",
+     "Benevolent Leader",
+     "Brain Frog",
+     "Broadcast Stone",
+     "Contraband Emote",
+     "Curse of the Weeb",
+     "Curse Removal Potion",
+     "Demo Tape",
+     "Echo Crystal",
+     "Emote Essence",
+     "Emote Sale",
+     "F2P",
+     "Fish",
+     "Get Out Of Jail Card",
+     "Giga Shard",
+     "Giveaway Garry",
+     "Lens Shard",
+     "Magic Dice",
+     "Man Milk",
+     "Mana Potion",
+     "Restraining Order",
+     "Silencer",
+     "Skip Token",
+     "Skippers No Skipping",
+     "Sound Shard",
+     "Sperg Essence",
+     "Tard Maxxer",
+     "Taunting Stick",
+     "VIP Ticket",
+     "Wheel Ticket",
+     "Subathon Ticket"
+    ]
+   },
+   {
+    "id": "tag-targeted",
+    "name": "Targeted",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Targeted Consumable is used on another player.",
+    "carriers": [
+     "Curse of the Weeb",
+     "Tard Maxxer"
+    ]
+   },
+   {
+    "id": "tag-currency",
+    "name": "Currency",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Currency item is used up when it is used, and most change another item. Currency items cannot be used on Unidentified or Corrupted items, except to Identify them.",
+    "carriers": [
+     "Orb of Alteration",
+     "Orb of Annulment",
+     "Orb of Augmentation",
+     "Blessed Orb",
+     "Orb of Chance",
+     "Chaos Orb",
+     "Divine Orb",
+     "Exalted Orb",
+     "Fracturing Orb",
+     "Master Orb",
+     "Mythic Chance Orb",
+     "Regal Orb",
+     "Orb of Regret",
+     "Orb of Scouring",
+     "Orb of Transmutation",
+     "Vaal Orb",
+     "Scroll of Wisdom"
+    ]
+   },
+   {
+    "id": "tag-jewellery",
+    "name": "Jewellery",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "Rings, Amulets and Belts are Jewellery. A Master Orb cannot add a Rune Socket to Jewellery."
+   },
+   {
+    "id": "tag-ban",
+    "name": "Ban",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Modifier with the Ban Tag changes how Timeouts affect you."
+   },
+   {
+    "id": "tag-defence",
+    "name": "Defence",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Modifier with the Defence Tag changes your Ban Armour, Ban Evasion Rating or Ban Shield."
+   },
+   {
+    "id": "tag-chat",
+    "name": "Chat",
+    "group": "tags",
+    "caption": "Tag",
+    "text": "A Modifier with the Chat Tag changes what you may send in chat or how it looks."
+   },
+   {
     "id": "item-aftershock",
     "name": "Aftershock",
     "group": "items",
@@ -67338,180 +67511,6 @@
     "tags": [
      "jewellery"
     ]
-   },
-   {
-    "id": "tag-refundable",
-    "name": "Refundable",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "Media with the Refundable Tag can be Refunded when it is a Redemption. Chance to Refund applies to it.",
-    "carriers": [
-     "TTS",
-     "Resub TTS",
-     "SFX",
-     "Song Request",
-     "AI Song",
-     "Mediashare",
-     "CamFX",
-     "Attachment",
-     "AI Filter",
-     "Mask",
-     "VoiceFX",
-     "Add Emote",
-     "Emote Only",
-     "Emote Overlay",
-     "Message Overlay",
-     "Blacklist",
-     "Skip"
-    ]
-   },
-   {
-    "id": "tag-emote",
-    "name": "Emote",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "Media with the Emote Tag adds, shows or removes emotes. Modifiers that name Emote apply to it.",
-    "carriers": [
-     "Add Emote",
-     "Emote Only",
-     "Emote Overlay"
-    ]
-   },
-   {
-    "id": "tag-filter",
-    "name": "Filter",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "Media with the Filter Tag changes the Streamer's camera or voice. Modifiers that name Filter apply to it.",
-    "carriers": [
-     "CamFX",
-     "Attachment",
-     "AI Filter",
-     "Mask",
-     "VoiceFX"
-    ]
-   },
-   {
-    "id": "tag-size",
-    "name": "Size",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "Media with the Size Tag is scaled by your Message Size.",
-    "carriers": [
-     "Emote Overlay"
-    ]
-   },
-   {
-    "id": "tag-consumable",
-    "name": "Consumable",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Consumable is an item that is used up when it is used.",
-    "forms": [
-     "Consumables"
-    ],
-    "carriers": [
-     "Boss Ticket",
-     "Ankle Monitor",
-     "Announcement Horn",
-     "ASCII NFT",
-     "Banger Token",
-     "Benevolent Leader",
-     "Brain Frog",
-     "Broadcast Stone",
-     "Contraband Emote",
-     "Curse of the Weeb",
-     "Curse Removal Potion",
-     "Demo Tape",
-     "Echo Crystal",
-     "Emote Essence",
-     "Emote Sale",
-     "F2P",
-     "Fish",
-     "Get Out Of Jail Card",
-     "Giga Shard",
-     "Giveaway Garry",
-     "Lens Shard",
-     "Magic Dice",
-     "Man Milk",
-     "Mana Potion",
-     "Restraining Order",
-     "Silencer",
-     "Skip Token",
-     "Skippers No Skipping",
-     "Sound Shard",
-     "Sperg Essence",
-     "Tard Maxxer",
-     "Taunting Stick",
-     "VIP Ticket",
-     "Wheel Ticket",
-     "Subathon Ticket"
-    ]
-   },
-   {
-    "id": "tag-targeted",
-    "name": "Targeted",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Targeted Consumable is used on another player.",
-    "carriers": [
-     "Curse of the Weeb",
-     "Tard Maxxer"
-    ]
-   },
-   {
-    "id": "tag-currency",
-    "name": "Currency",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Currency item is used up when it is used, and most change another item. Currency items cannot be used on Unidentified or Corrupted items, except to Identify them.",
-    "carriers": [
-     "Orb of Alteration",
-     "Orb of Annulment",
-     "Orb of Augmentation",
-     "Blessed Orb",
-     "Orb of Chance",
-     "Chaos Orb",
-     "Divine Orb",
-     "Exalted Orb",
-     "Fracturing Orb",
-     "Master Orb",
-     "Mythic Chance Orb",
-     "Regal Orb",
-     "Orb of Regret",
-     "Orb of Scouring",
-     "Orb of Transmutation",
-     "Vaal Orb",
-     "Scroll of Wisdom"
-    ]
-   },
-   {
-    "id": "tag-jewellery",
-    "name": "Jewellery",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "Rings, Amulets and Belts are Jewellery. A Master Orb cannot add a Rune Socket to Jewellery."
-   },
-   {
-    "id": "tag-ban",
-    "name": "Ban",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Modifier with the Ban Tag changes how Timeouts affect you."
-   },
-   {
-    "id": "tag-defence",
-    "name": "Defence",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Modifier with the Defence Tag changes your Ban Armour, Ban Evasion Rating or Ban Shield."
-   },
-   {
-    "id": "tag-chat",
-    "name": "Chat",
-    "group": "tags",
-    "caption": "Tag",
-    "text": "A Modifier with the Chat Tag changes what you may send in chat or how it looks."
    }
   ]
  }

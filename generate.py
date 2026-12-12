@@ -40,8 +40,42 @@ def fetch():
     except Exception as e:  # keep the last snapshot if the API is unreachable
         print(f"warning: could not fetch {API_URL} ({e}); using the saved data/content.json")
         return
+    if CONTENT.exists():
+        merge_snapshot(json.loads(CONTENT.read_text(encoding="utf-8"))["content"], data["content"])
     CONTENT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Fetched game data version {data['content'].get('version')}")
+
+
+def merge_snapshot(old, new):
+    """Keep entries that the API stopped returning.
+
+    Since 2.5.79 the API only lists content that players have found, so gear
+    and affixes can vanish from a response. Entries that are present take the
+    new data in full; entries that are missing keep the data from the saved
+    snapshot instead of losing their wiki pages.
+    """
+    kept = {}
+
+    def keep(label, old_map, new_map):
+        missing = [k for k in old_map if k not in new_map]
+        for k in missing:
+            new_map[k] = old_map[k]
+        if missing:
+            kept[label] = len(missing)
+
+    keep("items", old.get("items", {}), new.setdefault("items", {}))
+    for side in ("prefixes", "suffixes"):
+        keep(side, old.get("affixes", {}).get(side, {}),
+             new.setdefault("affixes", {}).setdefault(side, {}))
+    old_kw = {k.get("name"): k for k in old.get("keywords", [])}
+    new_kw = {k.get("name"): k for k in new.get("keywords", [])}
+    missing = [k for k in old_kw if k not in new_kw]
+    new.setdefault("keywords", []).extend(old_kw[k] for k in missing)
+    if missing:
+        kept["keywords"] = len(missing)
+    if kept:
+        print("Kept from the saved snapshot (no longer in the API): "
+              + ", ".join(f"{n} {k}" for k, n in kept.items()))
 
 
 # --------------------------------------------------------------------------- #
@@ -532,8 +566,12 @@ class Gen:
             lines = [l for l in (n.get("description") or "").split("\n") if l]
             ib = {"rarity": kind, "name": n["displayName"],
                   "properties": ["Keystone" if kind == "keystone" else "Notable Passive Skill"], "mods": lines}
+            if n.get("cost"):
+                ib["properties"].append(n["cost"])
             if n.get("flavour"):
                 ib["flavour"] = n["flavour"]
+            if n.get("when"):
+                ib["help"] = n["when"]
             seen = set()
             body = [f"**{n['displayName']}** is a {link('Category:Keystones', 'keystone') if kind == 'keystone' else link('Category:Notable passives', 'notable passive skill')} "
                     f"on the {link('Passive Skill Tree')}."]
@@ -546,6 +584,8 @@ class Gen:
                     f"- {link(self.node_title[x['id']]) if x['id'] in self.node_title else x['displayName']}"
                     f" ({x['type']}){': ' + x['description'].replace(chr(10), '; ') if x.get('description') else ''}"
                     for x in neighbours))
+            if n.get("command"):
+                body.append(f"Chat command: `{n['command']}`")
             body.append(f"Internal id: `{nid}`. [View on the tree map](../Passive_Skill_Tree/#node={nid}).")
             self.add(title, {"categories": ["Keystones" if kind == "keystone" else "Notable passives", "Passive skills"],
                              "itembox": ib, "navbox": "passives"}, "\n\n".join(body))
